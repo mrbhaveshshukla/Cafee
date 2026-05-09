@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vaishnavi Cafe & Restaurant - Best cafe and restaurant in Akbarpur Behrampur, Ghaziabad, Delhi NCR. Dine-in, takeaway & online delivery available.">
+    <title>Vaishnavi Cafe & Restaurant | Delhi NCR</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'brand': {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                        },
+                        'warm': {
+                            50: '#fefce8',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'slide-down': 'slideDown 0.4s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideDown: {
+                            '0%': { opacity: '0', transform: 'translateY(-20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4a574;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b8855a;
+        }
+        /* Hero parallax */
+        .hero-bg {
+            background-attachment: fixed;
+        }
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-attachment: scroll;
+            }
+        }
+        /* Menu card hover effect */
+        .menu-card:hover .menu-card-img {
+            transform: scale(1.08);
+        }
+        .menu-card-img {
+            transition: transform 0.5s ease;
+        }
+        /* Pulse ring for CTA */
+        .pulse-ring {
+            animation: pulseRing 2s ease-out infinite;
+        }
+        @keyframes pulseRing {
+            0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.5); }
+            70% { box-shadow: 0 0 0 20px rgba(249, 115, 22, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 bg-brand-500 rounded-full flex items-center justify-center transition-all duration-300 group-hover:bg-brand-600">
+                        <i data-lucide="utensils-crossed" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div class="hidden sm:block">
+                        <span class="font-display text-xl font-bold text-white drop-shadow-md">Vaishnavi Cafe</span>
+                        <span class="block text-xs text-white/80 -mt-1 drop-shadow-md">Restaurant · Delhi NCR</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="#home" class="px-4 py-2 text-white/90 hover:text-white font-medium text-sm transition-colors rounded-full hover:bg-white/10">Home</a>
+                    <a href="#about" class="px-4 py-2 text-white/90 hover:text-white font-medium text-sm transition-colors rounded-full hover:bg-white/10">About</a>
+                    <a href="#menu" class="px-4 py-2 text-white/90 hover:text-white font-medium text-sm transition-colors rounded-full hover:bg-white/10">Menu</a>
+                    <a href="#gallery" class="px-4 py-2 text-white/90 hover:text-white font-medium text-sm transition-colors rounded-full hover:bg-white/10">Gallery</a>
+                    <a href="#contact" class="px-4 py-2 text-white/90 hover:text-white font-medium text-sm transition-colors rounded-full hover:bg-white/10">Contact</a>
+                </div>
+
+                <!-- Desktop CTA -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <a href="tel:9310945930" class="flex items-center gap-2 px-5 py-2.5 bg-white/20 backdrop-blur-sm text-white rounded-full font-medium text-sm hover:bg-white/30 transition-all border border-white/30">
+                        <i data-lucide="phone" class="w-4 h-4"></i>
+                        9310945930
+                    </a>
+                    <a href="#order" class="px-5 py-2.5 bg-brand-500 text-white rounded-full font-semibold text-sm hover:bg-brand-600 transition-all shadow-lg shadow-brand-500/30 pulse-ring">
+                        Order Online
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden relative z-50 w-10 h-10 flex flex-col items-center justify-center gap-1.5 group" aria-label="Toggle menu">
+                    <span class="block w-6 h-0.5 bg-white rounded-full transition-all duration-300 group-[.open]:rotate-45 group-[.open]:translate-y-2"></span>
+                    <span class="block w-6 h-0.5 bg-white rounded-full transition-all duration-300 group-[.open]:opacity-0"></span>
+                    <span class="block w-6 h-0.5 bg-white rounded-full transition-all duration-300 group-[.open]:-rotate-45 group-[.open]:-translate-y-2"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== MOBILE MENU OVERLAY ==================== -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden transition-opacity duration-300"></div>
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-white z-40 transform translate-x-full transition-transform duration-400 ease-in-out shadow-2xl flex flex-col">
+        <div class="flex items-center justify-between p-6 border-b border-gray-100">
+            <span class="font-display text-xl font-bold text-gray-800">Menu</span>
+            <button id="mobile-close-btn" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors">
+                <i data-lucide="x" class="w-5 h-5 text-gray-600"></i>
+            </button>
+        </div>
+        <div class="flex-1 py-6 px-4 space-y-2 overflow-y-auto">
+            <a href="#home" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 font-medium hover:bg-brand-50 hover:text-brand-600 transition-all">
+                <i data-lucide="home" class="w-5 h-5"></i> Home
+            </a>
+            <a href="#about" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 font-medium hover:bg-brand-50 hover:text-brand-600 transition-all">
+                <i data-lucide="info" class="w-5 h-5"></i> About Us
+            </a>
+            <a href="#menu" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 font-medium hover:bg-brand-50 hover:text-brand-600 transition-all">
+                <i data-lucide="book-open" class="w-5 h-5"></i> Menu
+            </a>
+            <a href="#gallery" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 font-medium hover:bg-brand-50 hover:text-brand-600 transition-all">
+                <i data-lucide="image" class="w-5 h-5"></i> Gallery
+            </a>
+            <a href="#contact" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-gray-700 font-medium hover:bg-brand-50 hover:text-brand-600 transition-all">
+                <i data-lucide="map-pin" class="w-5 h-5"></i> Contact
+            </a>
+        </div>
+        <div class="p-6 border-t border-gray-100 space-y-3">
+            <a href="tel:9310945930" class="flex items-center justify-center gap-2 w-full py-3 bg-gray-800 text-white rounded-full font-semibold hover:bg-gray-900 transition-all">
+                <i data-lucide="phone" class="w-4 h-4"></i> Call Now
+            </a>
+            <a href="#order" class="mobile-link flex items-center justify-center gap-2 w-full py-3 bg-brand-500 text-white rounded-full font-semibold hover:bg-brand-600 transition-all shadow-lg">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i> Order Online
+            </a>
+        </div>
+    </div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden hero-bg"
+        style="background-image: url('http://static.photos/restaurant/1200x630/42'); background-size: cover; background-position: center;">
+        <!-- Overlay Gradient -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/60 to-black/80"></div>
+
+        <!-- Decorative pattern overlay -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 bg-brand-500/20 backdrop-blur-sm border border-brand-400/30 rounded-full px-4 py-1.5 mb-6 animate-fade-in">
+                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                <span class="text-brand-200 text-sm font-medium">Open for Dine-in & Delivery</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 animate-slide-up tracking-tight leading-tight">
+                Vaishnavi Cafe
+                <span class="block text-brand-400 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold mt-2">& Restaurant</span>
+            </h1>
+
+            <!-- Tagline -->
+            <p class="text-lg sm:text-xl md:text-2xl text-gray-300 mb-2 animate-slide-up font-light max-w-2xl mx-auto" style="animation-delay: 0.15s;">
+                Where every meal becomes a <span class="text-brand-300 font-medium">cherished memory</span>
+            </p>
+            <p class="text-sm sm:text-base text-gray-400 mb-8 animate-slide-up max-w-xl mx-auto" style="animation-delay: 0.25s;">
+                Serving authentic flavors in the heart of <span class="text-white font-medium">Delhi NCR</span> — Akbarpur Behrampur, Ghaziabad
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up" style="animation-delay: 0.35s;">
+                <a href="#order"
+                    class="group w-full sm:w-auto px-8 py-4 bg-brand-500 text-white rounded-full font-semibold text-lg hover:bg-brand-600 transition-all duration-300 shadow-2xl shadow-brand-500/40 hover:shadow-brand-600/50 hover:-translate-y-1 flex items-center justify-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                    Order Online Now
+                </a>
+                <a href="tel:9310945930"
+                    class="group w-full sm:w-auto px-8 py-4 bg-transparent border-2 border-white/40 text-white rounded-full font-semibold text-lg hover:bg-white/10 hover:border-white/60 transition-all duration-300 hover:-translate-y-1 flex items-center justify-center gap-2">
+                    <i data-lucide="phone" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                    Call: 9310945930
+                </a>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
+                <div class="w-8 h-12 border-2 border-white/30 rounded-full flex items-start justify-center p-2">
+                    <div class="w-1.5 h-3 bg-white/60 rounded-full animate-bounce"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Image Side -->
+                <div class="relative">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
+                        <img src="http://static.photos/food/640x360/55" alt="Vaishnavi Cafe Interior" class="w-full h-full object-cover">
+                    </div>
+                    <!-- Floating card -->
+                    <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-xl p-4 sm:p-6 border border-gray-100 max-w-xs animate-float">
+                        <div class="flex items-center gap-3 mb-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                <i data-lucide="star" class="w-5 h-5 text-yellow-500 fill-yellow-500"></i>
+                            </div>
+                            <div>
+                                <div class="font-bold text-lg text-gray-800">4.8 Rating</div>
+                                <div class="text-sm text-gray-500">500+ Happy Customers</div>
+                            </div>
+                        </div>
+                        <div class="flex -space-x-2">
+                            <div class="w-8 h-8 rounded-full bg-brand-200 border-2 border-white"></div>
+                            <div class="w-8 h-8 rounded-full bg-brand-300 border-2 border-white"></div>
+                            <div class="w-8 h-8 rounded-full bg-brand-400 border-2 border-white"></div>
+                            <div class="w-8 h-8 rounded-full bg-brand-100 border-2 border-white flex items-center justify-center text-xs font-bold text-brand-600">+</div>
+                        </div>
+                    </div>
+                    <!-- Decorative dot -->
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-100 rounded-full -z-10"></div>
+                    <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-warm-100 rounded-full -z-10 opacity-60"></div>
+                </div>
+
+                <!-- Text Side -->
+                <div>
+                    <span class="text-brand-500 font-semibold text-sm tracking-wider uppercase mb-2 block">About Us</span>
+                    <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+                        A Taste of<br><span class="text-brand-500">Authentic India</span>
+                    </h2>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                        Welcome to <strong>Vaishnavi Cafe & Restaurant</strong>, your neighborhood culinary gem nestled in
+                        <strong>Akbarpur Behrampur, Ghaziabad</strong>. We take pride in serving the vibrant flavors of Delhi NCR
+                        with a touch of love and tradition in every dish.
+                    </p>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-8">
+                        From soul-warming curries to sizzling tandoori delights, our kitchen crafts each recipe with fresh
+                        ingredients and authentic spices. Whether you're dining in with family or ordering online, we promise
+                        an experience that feels just like home — only tastier!
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center gap-2 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+                            <span>Fresh Ingredients Daily</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+                            <span>Hygienic Kitchen</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+                            <span>Fast Delivery</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-gray-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+                            <span>Family Friendly</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MENU / SPECIALTIES SECTION ==================== -->
+    <section id="menu" class="py-20 md:py-28 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-14">
+                <span class="text-brand-500 font-semibold text-sm tracking-wider uppercase mb-2 block">Our Menu</span>
+                <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Signature <span class="text-brand-500">Specialties</span>
+                </h2>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto">
+                    Handpicked favorites that our customers keep coming back for. Each dish is a celebration of flavor.
+                </p>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <!-- Dish 1 -->
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-400 group">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="http://static.photos/food/640x360/101" alt="Butter Chicken" class="menu-card-img w-full h-full object-cover">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-bold text-brand-600 shadow">₹349</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-display text-xl font-bold text-gray-800 mb-1">Butter Chicken</h3>
+                        <p class="text-gray-500 text-sm mb-3">Creamy tomato-based curry with tender tandoori chicken pieces, finished with butter & fenugreek.</p>
+                        <span class="text-xs text-brand-500 font-semibold bg-brand-50 px-3 py-1 rounded-full">Bestseller</span>
+                    </div>
+                </div>
+
+                <!-- Dish 2 -->
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-400 group">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="http://static.photos/food/640x360/202" alt="Dal Makhani" class="menu-card-img w-full h-full object-cover">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-bold text-brand-600 shadow">₹249</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-display text-xl font-bold text-gray-800 mb-1">Dal Makhani</h3>
+                        <p class="text-gray-500 text-sm mb-3">Slow-cooked black lentils in a rich, buttery gravy — a North Indian classic done right.</p>
+                        <span class="text-xs text-amber-600 font-semibold bg-amber-50 px-3 py-1 rounded-full">Chef's Special</span>
+                    </div>
+                </div>
+
+                <!-- Dish 3 -->
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-400 group">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="http://static.photos/food/640x360/303" alt="Paneer Tikka" class="menu-card-img w-full h-full object-cover">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-bold text-brand-600 shadow">₹279</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-display text-xl font-bold text-gray-800 mb-1">Paneer Tikka</h3>
+                        <p class="text-gray-500 text-sm mb-3">Char-grilled cottage cheese marinated in spiced yogurt, served with mint chutney.</p>
+                        <span class="text-xs text-green-600 font-semibold bg-green-50 px-3 py-1 rounded-full">Vegetarian</span>
+                    </div>
+                </div>
+
+                <!-- Dish 4 -->
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-400 group">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="http://static.photos/food/640x360/404" alt="Chicken Biryani" class="menu-card-img w-full h-full object-cover">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-bold text-brand-600 shadow">₹329</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-display text-xl font-bold text-gray-800 mb-1">Chicken Biryani</h3>
+                        <p class="text-gray-500 text-sm mb-3">Fragrant basmati rice layered with spiced chicken, slow-cooked to perfection under dum.</p>
+                        <span class="text-xs text-brand-500 font-semibold bg-brand-50 px-3 py-1 rounded-full">Bestseller</span>
+                    </div>
+                </div>
+
+                <!-- Dish 5 -->
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-400 group">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="http://static.photos/food/640x360/505" alt="Masala Dosa" class="menu-card-img w-full h-full object-cover">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-bold text-brand-600 shadow">₹189</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-display text-xl font-bold text-gray-800 mb-1">Masala Dosa</h3>
+                        <p class="text-gray-500 text-sm mb-3">Crispy golden crepe filled with spiced potato masala, served with sambar & chutneys.</p>
+                        <span class="text-xs text-green-600 font-semibold bg-green-50 px-3 py-1 rounded-full">Vegetarian</span>
+                    </div>
+                </div>
+
+                <!-- Dish 6 -->
+                <div class="menu-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-400 group">
+                    <div class="relative overflow-hidden h-52">
+                        <img src="http://static.photos/food/640x360/606" alt="Chole Bhature" class="menu-card-img w-full h-full object-cover">
+                        <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-bold text-brand-600 shadow">₹159</div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-display text-xl font-bold text-gray-800 mb-1">Chole Bhature</h3>
+                        <p class="text-gray-500 text-sm mb-3">Fluffy deep-fried bread paired with spicy chickpea curry — a Delhi street-food legend.</p>
+                        <span class="text-xs text-amber-600 font-semibold bg-amber-50 px-3 py-1 rounded-full">Popular</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Full Menu Button -->
+            <div class="text-center mt-10">
+                <a href="#order" class="inline-flex items-center gap-2 px-8 py-3 border-2 border-brand-500 text-brand-600 rounded-full font-semibold hover:bg-brand-500 hover:text-white transition-all duration-300">
+                    View Full Menu & Order
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GALLERY SECTION ==================== -->
+    <section id="gallery" class="py-20 md:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-14">
+                <span class="text-brand-500 font-semibold text-sm tracking-wider uppercase mb-2 block">Gallery</span>
+                <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Inside Our <span class="text-brand-500">World</span>
+                </h2>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto">
+                    Take a peek at our cozy ambiance, mouthwatering dishes, and the joyful moments we create every day.
+                </p>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+                <div class="rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 aspect-square">
+                    <img src="http://static.photos/food/320x240/111" alt="Gallery image 1" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 aspect-square">
+                    <img src="http://static.photos/restaurant/320x240/222" alt="Gallery image 2" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 aspect-square">
+                    <img src="http://static.photos/food/320x240/333" alt="Gallery image 3" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 aspect-square">
+                    <img src="http://static.photos/indoor/320x240/444" alt="Gallery image 4" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 aspect-square">
+                    <img src="http://static.photos/food/320x240/555" alt="Gallery image 5" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 aspect-square">
+                    <img src="http://static.photos/restaurant/320x240/666" alt="Gallery image 6" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 aspect-square">
+                    <img src="http://static.photos/food/320x240/777" alt="Gallery image 7" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 aspect-square">
+                    <img src="http://static.photos/indoor/320x240/888" alt="Gallery image 8" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ONLINE ORDER CTA SECTION ==================== -->
+    <section id="order" class="py-20 md:py-28 relative overflow-hidden"
+        style="background: linear-gradient(135deg, #f97316 0%, #ea580c 30%, #c2410c 70%, #9a3412 100%);">
+        <!-- Background pattern -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 30% 70%, white 1px, transparent 1px); background-size: 30px 30px;"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm border border-white/30 rounded-full px-5 py-2 mb-6">
+                <i data-lucide="truck" class="w-5 h-5 text-white"></i>
+                <span class="text-white font-medium">Fast Delivery · Easy Online Ordering</span>
+            </div>
+
+            <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
+                Hungry? We've Got You<br class="hidden sm:block"> <span class="text-warm-300">Covered!</span>
+            </h2>
+            <p class="text-white/80 text-lg mb-10 max-w-2xl mx-auto">
+                Order your favorite dishes from <strong>Vaishnavi Cafe & Restaurant</strong> and get them delivered
+                hot & fresh to your doorstep. Available on Swiggy!
+            </p>
+
+            <!-- Order Button -->
+            <a href="https://www.zwiggy.com/city/bhubaneswar/pathsala-cafe-and-restro-service-road-khandagiri-rest46345?utm_source=GooglePlaceOrder"
+                target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-3 px-10 py-5 bg-white text-brand-600 rounded-full font-bold text-xl hover:bg-gray-100 transition-all duration-300 shadow-2xl hover:shadow-white/30 hover:-translate-y-1 pulse-ring">
+                <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                Order on Swiggy Now
+                <i data-lucide="external-link" class="w-4 h-4 opacity-60"></i>
+            </a>
+
+            <p class="text-white/50 text-sm mt-6">
+                Or call us directly at <a href="tel:9310945930" class="text-white underline hover:text-warm-200 transition-colors">9310945930</a> for takeaway orders
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT / LOCATION SECTION ==================== -->
+    <section id="contact" class="py-20 md:py-28 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-14">
+                <span class="text-brand-500 font-semibold text-sm tracking-wider uppercase mb-2 block">Contact & Location</span>
+                <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Find Us <span class="text-brand-500">Here</span>
+                </h2>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto">
+                    We'd love to welcome you! Drop by or reach out — we're always happy to serve.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Address Card -->
+                <div class="bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 text-center lg:text-left border border-gray-100">
+                    <div class="w-14 h-14 bg-brand-100 rounded-2xl flex items-center justify-center mb-5 mx-auto lg:mx-0">
+                        <i data-lucide="map-pin" class="w-7 h-7 text-brand-600"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mb-3">Our Address</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        <strong>Vaishnavi Cafe & Restaurant</strong><br>
+                        Akbarpur Behrampur,<br>
+                        Ghaziabad, Delhi NCR<br>
+                        <span class="text-sm text-gray-400">(Near Akbarpur Crossing)</span>
+                    </p>
+                    <a href="https://maps.google.com/?q=Akbarpur+Behrampur+Ghaziabad+Delhi+NCR"
+                        target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 mt-5 text-brand-600 font-medium hover:text-brand-700 transition-colors text-sm">
+                        <i data-lucide="navigation" class="w-4 h-4"></i>
+                        Get Directions on Google Maps
+                    </a>
+                </div>
+
+                <!-- Phone Card -->
+                <div class="bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 text-center lg:text-left border border-gray-100">
+                    <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center mb-5 mx-auto lg:mx-0">
+                        <i data-lucide="phone" class="w-7 h-7 text-green-600"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mb-3">Call Us</h3>
+                    <p class="text-gray-600 leading-relaxed mb-2">
+                        For reservations, takeaway, or inquiries:
+                    </p>
+                    <a href="tel:9310945930"
+                        class="inline-flex items-center gap-2 text-2xl font-bold text-gray-800 hover:text-brand-600 transition-colors">
+                        <i data-lucide="phone-call" class="w-5 h-5 text-brand-500"></i>
+                        9310945930
+                    </a>
+                    <p class="text-sm text-gray-400 mt-3">Available during business hours</p>
+                </div>
+
+                <!-- Hours Card -->
+                <div class="bg-white rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 text-center lg:text-left border border-gray-100">
+                    <div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center mb-5 mx-auto lg:mx-0">
+                        <i data-lucide="clock" class="w-7 h-7 text-blue-600"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-gray-800 mb-3">Opening Hours</h3>
+                    <div class="space-y-2 text-gray-600">
+                        <div class="flex justify-between items-center">
+                            <span>Monday - Friday</span>
+                            <span class="font-semibold text-gray-800">9:00 AM - 10:30 PM</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>Saturday - Sunday</span>
+                            <span class="font-semibold text-gray-800">8:30 AM - 11:00 PM</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-400 mt-4">Open all days · Dine-in & Takeaway</p>
+                </div>
+            </div>
+
+            <!-- Map Embed -->
+            <div class="mt-10 rounded-2xl overflow-hidden shadow-lg border border-gray-100 h-72 sm:h-96">
+                <iframe
+                    src="https://maps.google.com/maps?q=Akbarpur+Behrampur+Ghaziabad&output=embed"
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Vaishnavi Cafe Location Map">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-5">
+                        <div class="w-10 h-10 bg-brand-500 rounded-full flex items-center justify-center">
+                            <i data-lucide="utensils-crossed" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div>
+                            <span class="font-display text-xl font-bold">Vaishnavi Cafe</span>
+                            <span class="block text-xs text-gray-400 -mt-1">& Restaurant</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        Serving the best of Indian cuisine in Delhi NCR. Fresh ingredients, authentic recipes, and a warm ambiance — all under one roof.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="text-gray-400 hover:text-brand-400 transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-brand-400 transition-colors">About Us</a></li>
+                        <li><a href="#menu" class="text-gray-400 hover:text-brand-400 transition-colors">Menu</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-brand-400 transition-colors">Gallery</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-brand-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="font-bold text-white mb-4">Get In Touch</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2 text-gray-400">
+                            <i data-lucide="map-pin" class="w-4 h-4 mt-0.5 shrink-0 text-brand-400"></i>
+                            Akbarpur Behrampur, Ghaziabad, Delhi NCR
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-400">
+                            <i data-lucide="phone" class="w-4 h-4 shrink-0 text-brand-400"></i>
+                            <a href="tel:9310945930" class="hover:text-brand-400 transition-colors">9310945930</a>
+                        </li>
+                        <li class="flex items-center gap-2 text-gray-400">
+                            <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0 text-brand-400"></i>
+                            <a href="#order" class="hover:text-brand-400 transition-colors">Order on Swiggy</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="border-t border-gray-700 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-gray-500 text-sm text-center sm:text-left">
+                    &copy; 2025 <strong>Vaishnavi Cafe & Restaurant</strong>. All rights reserved. | Made with ❤️ in Delhi NCR
+                </p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-gray-500 hover:text-brand-400 transition-colors" aria-label="Facebook">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="text-gray-500 hover:text-brand-400 transition-colors" aria-label="Instagram">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="tel:9310945930" class="text-gray-500 hover:text-brand-400 transition-colors" aria-label="Phone">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== BACK TO TOP BUTTON ==================== -->
+    <button id="back-to-top"
+        class="fixed bottom-6 right-6 w-12 h-12 bg-brand-500 text-white rounded-full shadow-xl hover:bg-brand-600 transition-all duration-300 flex items-center justify-center z-30 opacity-0 translate-y-4 pointer-events-none"
+        aria-label="Back to top">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
